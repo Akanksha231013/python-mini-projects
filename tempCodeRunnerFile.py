@@ -1,21 +1,3 @@
-#!/usr/bin/env python3
-"""
-md_to_html.py
-
-Usage examples:
-  # Convert single file, inline default HTML wrapper:
-  python md_to_html.py --input notes.md
-
-  # Convert single file and embed CSS from style.css:
-  python md_to_html.py --input notes.md --css style.css
-
-  # Convert all .md files in a folder into ./html_output:
-  python md_to_html.py --input ./md_folder --output ./html_output
-
-  # Convert and add a table of contents:
-  python md_to_html.py --input notes.md --toc
-"""
-
 import argparse
 from pathlib import Path
 import sys
@@ -35,16 +17,6 @@ HTML_TEMPLATE = """<!doctype html>
 </main>
 </body>
 </html>
-"""
-
-DEFAULT_CSS = """
-/* Simple default styles */
-body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial; line-height:1.6; padding:2rem; max-width:900px; margin:0 auto; background:#fff; color:#111; }}
-code {{ font-family: monospace; background:#f4f4f4; padding:.1rem .3rem; border-radius:3px; }}
-pre {{ background:#f6f8fa; padding:1rem; overflow:auto; border-radius:6px; }}
-h1,h2,h3,h4 {{ margin-top:1.4rem; }}
-a {{ color: #0366d6; text-decoration: none; }}
-a:hover {{ text-decoration: underline; }}
 """
 
 def read_css(css_path: Path) -> str:
